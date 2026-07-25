@@ -1,154 +1,125 @@
 # Population Pharmacokinetic Dataset Across Renal Function Groups with Concentration–Time Profiles and Individual PK Parameters
 
+**Version** 1.0.0
+**Release date** 2026-07-25
+**DOI** (to be assigned after Zenodo publication)
+
+---
+
 ## Overview
 
-This repository contains a population pharmacokinetic dataset comprising demographic and clinical covariates, individual pharmacokinetic parameters, and longitudinal concentration–time observations.
+This dataset contains simulated population pharmacokinetic (PK) data for 500 subjects across four renal‑function groups (**healthy**, **mild**, **moderate**, and **severe** impairment). It includes:
 
-The dataset includes:
+- Rich concentration–time profiles after single or multiple oral dosing.
+- Individual PK parameters (clearance, volume of distribution, absorption rate, etc.).
+- Demographic and clinical covariates (age, weight, sex, BMI, serum creatinine, genotype, etc.).
 
-- **500 unique subjects**
-- **7,500 concentration records**
-- **15 sampling times per subject**
-- Four renal-function groups: `healthy`, `mild`, `moderate`, and `severe`
-- Three dose regimens: `single_100mg`, `single_200mg`, and `multiple_100mg_bid`
-- Individual pharmacokinetic parameters and subject-level covariates
+The data are intended for model‑based analyses, covariate exploration, and PK simulation studies in renally impaired populations.
 
-> **Important before public release:** Confirm the study/data provenance, units, binary-variable coding, ethical permission for sharing, and the negative ALT/AST values documented in [`DATA_QUALITY.md`](DATA_QUALITY.md).
+---
 
-## Repository Structure
+## Files
 
-```text
-.
-├── data/
-│   ├── concentration_data.csv
-│   ├── full_data_raw.csv
-│   ├── pk_parameters.csv
-│   └── population_data.csv
-├── scripts/
-│   └── validate_dataset.py
-├── CITATION.cff
-├── CODEBOOK.md
-├── DATA_DICTIONARY.csv
-├── DATA_QUALITY.md
-├── LICENSE
-├── RELEASE_NOTES.md
-├── checksums.sha256
-└── README.md
-```
+| File                       | Description                                                                       | Rows  | Columns |
+| -------------------------- | --------------------------------------------------------------------------------- | ----- | ------- |
+| `concentration_data.csv` | Concentration–time observations (15 time points per subject) with dosing info    | 7,500 | 6       |
+| `population_data.csv`    | Subject demographics and baseline covariates (no PK parameters)                   | 500   | 14      |
+| `pk_parameters.csv`      | Estimated individual PK parameters (CL, Vd, Ka, Ke, etc.)                         | 500   | 10      |
+| `full_data_raw.csv`      | One‑row‑per‑subject merge of `population_data.csv` and `pk_parameters.csv` | 500   | 23      |
+| `DATA_QUALITY.md`        | Automated quality checks and issues requiring review before use                   | –    | –      |
 
-## Data Files
+All files share the same 500 unique `subject_id` identifiers.
 
-| File | Rows | Columns | Description |
-|---|---:|---:|---|
-| `data/concentration_data.csv` | 7,500 | 6 | Long-format concentration–time observations, dose information, and below-quantification-limit flags |
-| `data/population_data.csv` | 500 | 14 | Subject-level demographic, renal-function, laboratory, lifestyle, and genotype covariates |
-| `data/pk_parameters.csv` | 500 | 10 | Individual pharmacokinetic parameters |
-| `data/full_data_raw.csv` | 500 | 23 | Subject-level merged table containing all columns from `population_data.csv` and `pk_parameters.csv` |
+---
 
-The files are linked using `subject_id`. Each subject has one row in the subject-level files and 15 rows in `concentration_data.csv`.
+## Variables
 
-## Dataset Composition
+### `concentration_data.csv`
 
-### Renal-function groups
+| Column            | Description                                                                   |
+| ----------------- | ----------------------------------------------------------------------------- |
+| `subject_id`    | Unique subject identifier                                                     |
+| `time`          | Sampling time (unit to be confirmed; see quality report)                      |
+| `concentration` | Drug concentration (unit to be confirmed)                                     |
+| `dose_regimen`  | Dosing regimen:`single_100mg`, `single_200mg`, or `multiple_100mg_bid`  |
+| `dose_amount`   | Dose in mg (100 or 200)                                                       |
+| `blq`           | Below quantification limit flag:`1` = BLQ, `0` = quantifiable (LLOQ ~0.1) |
 
-| Group | Subjects |
-|---|---:|
-| Healthy | 200 |
-| Mild | 125 |
-| Moderate | 100 |
-| Severe | 75 |
+### `population_data.csv`
 
-### Dose regimens
+| Column                                   | Description                                                                                             |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `subject_id`                           | Unique subject identifier                                                                               |
+| `population`                           | Renal‑function group:`healthy`, `mild`, `moderate`, `severe`                                   |
+| `age`, `weight`, `height`, `bmi` | Continuous covariates (units to be confirmed)                                                           |
+| `sex`                                  | Binary (0/1, mapping to be documented)                                                                  |
+| `scr`                                  | Serum creatinine (unit to be confirmed)                                                                 |
+| `crcl`                                 | Creatinine clearance (unit to be confirmed)                                                             |
+| `smoking`                              | Smoking status (0/1, mapping to be documented)                                                          |
+| `genotype`                             | `EM`, `IM`, or `PM`                                                                               |
+| `albumin`, `alt`, `ast`            | Laboratory values (units to be confirmed;**note negative values in ALT/AST, see quality report**) |
 
-| Regimen | Subjects |
-|---|---:|
-| `single_100mg` | 172 |
-| `single_200mg` | 157 |
-| `multiple_100mg_bid` | 171 |
+### `pk_parameters.csv`
 
-### Sampling times
+| Column         | Description                                             |
+| -------------- | ------------------------------------------------------- |
+| `subject_id` | Unique subject identifier                               |
+| `cl`         | Clearance (unit to be confirmed)                        |
+| `vd`         | Volume of distribution (unit to be confirmed)           |
+| `ka`         | Absorption rate constant (unit to be confirmed)         |
+| `ke`         | Elimination rate constant (unit to be confirmed)        |
+| `f`          | Bioavailability (fraction)                              |
+| `t_half`     | Half‑life (unit to be confirmed)                       |
+| `q`          | Inter‑compartmental clearance (unit to be confirmed)   |
+| `v2`         | Central compartment volume (unit to be confirmed)       |
+| `auc_inf`    | Area under the curve to infinity (unit to be confirmed) |
 
-The concentration file contains observations at:
+The `full_data_raw.csv` file combines all columns from `population_data.csv` and `pk_parameters.csv`.
 
-`0, 0.25, 0.5, 1, 1.5, 2, 3, 4, 6, 8, 12, 24, 36, 48, and 72`
+---
 
-The time unit should be confirmed against the study protocol before publication.
+## Important Notes and Data Quality
 
-## Variable Documentation
+**Please read the accompanying [`DATA_QUALITY.md`](DATA_QUALITY.md) before using this dataset.** It documents:
 
-Detailed definitions, coding notes, and proposed units are provided in:
+- Cross‑file consistency (all subjects have complete data).
+- Group and dose regimen counts.
+- **Critical issues** that require attention:
+  - Negative values for ALT (3 records) and AST (1 record).
+  - Units are not specified in the CSV files (units must be confirmed and documented).
+  - Binary coding for `sex` and `smoking` is not defined.
+  - Data provenance is not stated (simulated or real? if real, ethics/privacy).
+  - If real human data, public sharing must be approved.
 
-- [`CODEBOOK.md`](CODEBOOK.md)
-- [`DATA_DICTIONARY.csv`](DATA_DICTIONARY.csv)
+We recommend resolving these issues before using the dataset for any publication or analysis. The negative lab values may be artifacts of data generation; please handle them appropriately.
 
-Units marked as **verify** must be checked against the study protocol or manuscript before release.
+Negative ALT/AST values are artifacts of the simulation and should be treated as such.This is a simulated dataset generated for research purposes.
 
-## Quick Start
-
-### Python
-
-```python
-import pandas as pd
-
-population = pd.read_csv("data/population_data.csv")
-pk = pd.read_csv("data/pk_parameters.csv")
-concentration = pd.read_csv("data/concentration_data.csv")
-
-subject_level = population.merge(pk, on="subject_id", validate="one_to_one")
-analysis_data = concentration.merge(subject_level, on="subject_id", validate="many_to_one")
-```
-
-### R
-
-```r
-population <- read.csv("data/population_data.csv")
-pk <- read.csv("data/pk_parameters.csv")
-concentration <- read.csv("data/concentration_data.csv")
-
-subject_level <- merge(population, pk, by = "subject_id")
-analysis_data <- merge(concentration, subject_level, by = "subject_id")
-```
-
-## Validation
-
-Run the included validation script from the repository root:
-
-```bash
-python scripts/validate_dataset.py
-```
-
-The script checks file existence, expected columns, row counts, unique subject counts, duplicate keys, cross-file consistency, and SHA-256 checksums.
-
-## Data Quality and Limitations
-
-The supplied files have no missing values and are internally consistent. However, several items must be verified before public release:
-
-1. The exact units for concentration, clearance, volume, AUC, and laboratory variables.
-2. The coding of `sex` and `smoking`.
-3. The provenance of the dataset: simulated, experimentally generated, or derived from another source.
-4. The public-sharing and ethics requirements if the records represent human participants.
-5. Three negative ALT values and one negative AST value in the supplied data.
-
-See [`DATA_QUALITY.md`](DATA_QUALITY.md) for the full report.
-
-## Citation
-
-After the Zenodo record is published, cite the dataset in the following form:
-
-> **[Author surname], [Initials]. (2026). Population Pharmacokinetic Dataset Across Renal Function Groups with Concentration–Time Profiles and Individual PK Parameters (Version 1.0.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.XXXXXXXX**
-
-Update `CITATION.cff` with the final creator information, GitHub URL, and Zenodo DOI. GitHub will then display a **Cite this repository** link.
-
-## Related Publication
-
-Add the associated paper citation and DOI here after acceptance or publication.
+---
 
 ## License
 
-This dataset is released under the [Creative Commons Attribution 4.0 International License](LICENSE). Users may share and adapt the material provided appropriate credit is given.
+This dataset is released under the **Creative Commons Attribution 4.0 International (CC BY 4.0)** license. You are free to share and adapt the material for any purpose, provided you give appropriate credit.
 
-Before publication, confirm that you own the necessary rights and that the selected license is compatible with institutional, funder, journal, and source-data requirements.
+---
 
-## Version
+## How to Cite
 
-Current release: **v1.0.0**
+If you use this dataset in your research, please cite it as:
+
+> *Wang Qiwei*. (2026). Population Pharmacokinetic Dataset Across Renal Function Groups with Concentration–Time Profiles and Individual PK Parameters (Version 1.0.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.XXXXXX
+
+*(Replace `XXXXXX` with the actual Zenodo record number after publication.)*
+
+For citations in manuscripts, the **CITATION.cff** file is included in the repository.
+
+---
+
+## Contact
+
+For questions or issues, please open an issue on this GitHub repository or contact the dataset curator.
+
+---
+
+**Disclaimer**
+This dataset is provided as‑is for research purposes. The curator makes no representations about the accuracy or suitability of the data. Users are responsible for validating the data and addressing any quality concerns before use.
