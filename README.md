@@ -2,7 +2,9 @@
 
 **Version** 1.0.0
 **Release date** 2026-07-25
-**DOI** (to be assigned after Zenodo publication)
+**DOI** [10.5281/zenodo.21548388](https://doi.org/10.5281/zenodo.21548388)
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21548388.svg)](https://doi.org/10.5281/zenodo.21548388)
 
 ---
 
@@ -15,6 +17,8 @@ This dataset contains simulated population pharmacokinetic (PK) data for 500 sub
 - Demographic and clinical covariates (age, weight, sex, BMI, serum creatinine, genotype, etc.).
 
 The data are intended for model‑based analyses, covariate exploration, and PK simulation studies in renally impaired populations.
+
+This is a **simulated dataset** generated for research purposes.
 
 ---
 
@@ -52,10 +56,10 @@ All files share the same 500 unique `subject_id` identifiers.
 | `subject_id`                           | Unique subject identifier                                                                               |
 | `population`                           | Renal‑function group:`healthy`, `mild`, `moderate`, `severe`                                   |
 | `age`, `weight`, `height`, `bmi` | Continuous covariates (units to be confirmed)                                                           |
-| `sex`                                  | Binary (0/1, mapping to be documented)                                                                  |
+| `sex`                                  | Binary:`0` = female, `1` = male (to be confirmed)                                                   |
 | `scr`                                  | Serum creatinine (unit to be confirmed)                                                                 |
 | `crcl`                                 | Creatinine clearance (unit to be confirmed)                                                             |
-| `smoking`                              | Smoking status (0/1, mapping to be documented)                                                          |
+| `smoking`                              | Binary:`0` = non‑smoker, `1` = smoker (to be confirmed)                                            |
 | `genotype`                             | `EM`, `IM`, or `PM`                                                                               |
 | `albumin`, `alt`, `ast`            | Laboratory values (units to be confirmed;**note negative values in ALT/AST, see quality report**) |
 
@@ -93,8 +97,6 @@ The `full_data_raw.csv` file combines all columns from `population_data.csv` and
 
 We recommend resolving these issues before using the dataset for any publication or analysis. The negative lab values may be artifacts of data generation; please handle them appropriately.
 
-Negative ALT/AST values are artifacts of the simulation and should be treated as such.This is a simulated dataset generated for research purposes.
-
 ---
 
 ## License
@@ -107,9 +109,7 @@ This dataset is released under the **Creative Commons Attribution 4.0 Internatio
 
 If you use this dataset in your research, please cite it as:
 
-> *Wang Qiwei*. (2026). Population Pharmacokinetic Dataset Across Renal Function Groups with Concentration–Time Profiles and Individual PK Parameters (Version 1.0.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.XXXXXX
-
-*(Replace `XXXXXX` with the actual Zenodo record number after publication.)*
+> *Wang Qiwei*. (2026). Population Pharmacokinetic Dataset Across Renal Function Groups with Concentration–Time Profiles and Individual PK Parameters (Version 1.0.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.21548388
 
 For citations in manuscripts, the **CITATION.cff** file is included in the repository.
 
@@ -117,7 +117,7 @@ For citations in manuscripts, the **CITATION.cff** file is included in the repos
 
 ## Contact
 
-For questions or issues, please open an issue on this GitHub repository or contact the dataset curator.
+For questions or issues, please open an issue on this GitHub repository.
 
 ---
 
